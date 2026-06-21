@@ -1,0 +1,32 @@
+# Route all requests through index.php (front controller),
+# except real files/directories (e.g. /static/css/style.css).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If installed in a subfolder, Apache usually auto-detects the base.
+    # Uncomment and set if links break (e.g. app in /dianping):
+    # RewriteBase /dianping/
+
+    # Don't rewrite existing files or directories.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else -> index.php
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Protect include files from direct web access (defense in depth).
+# Works on both Apache 2.4 (Require) and 2.2 (Order/Deny).
+<FilesMatch "^(config|db|helpers)\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Default charset
+AddDefaultCharset UTF-8

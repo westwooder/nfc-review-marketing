@@ -1,0 +1,23 @@
+# Production config (contains sensitive DB credentials)
+config.php
+
+# Allow the example config to be tracked
+!config.example.php
+
+# System files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Editor directories
+.vscode/
+.idea/
+
+# Logs
+*.log
+error_log
+
+# Temporary files
+tmp/
+temp/
