@@ -1,19 +1,12 @@
-# NFC 营销系统 — PHP 版（Freehostia 部署指南）
+# NFC Multi-Platform Review Marketing System
 
-这是原 Flask（Python）版的 PHP 重写版，功能完全一致，专为 Freehostia 这类
-**PHP + MySQL 共享主机**设计，无需任何服务器端依赖（二维码在浏览器端生成）。
+[中文文档](README_CN.md) | English
 
-## 功能
-- 落地页 `/s/{短码}`：展示店铺信息 +「一键好评」（复制好评模板到剪贴板 + 跳转大众点评）
-- 后台：登录、店铺增删改查、二维码、扫码 / 点击 / 点击率统计
-- 数据表：`shops` / `visits` / `users`（首次访问自动建表 + 建管理员）
+> **⚠️ For Learning & Communication Only**: This project is for learning and technical exchange purposes, demonstrating NFC marketing, short links, and multi-platform redirection implementation. For commercial use, please follow the MIT License and retain author attribution.
 
-## 环境要求
-- PHP 7.x 或 8.x（已对 PHP 7 做兼容处理）
-- MySQL 数据库
-- 支持 `.htaccess` / mod_rewrite（Freehostia 默认支持）
+A lightweight **NFC card/QR code marketing system** designed for local businesses (restaurants, cafes, salons, etc.) to guide customers to leave reviews on **multiple platforms** and boost online reputation.
 
----
+**PHP + MySQL shared hosting** optimized, zero dependencies (QR codes generated client-side).
 
 ## 部署步骤
 
